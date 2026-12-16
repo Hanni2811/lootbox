@@ -2,86 +2,134 @@
 <html lang="de"><head><meta charset="utf-8"><title>Lootbox Overlay</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:"Segoe UI",system-ui,sans-serif}
-#stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
-#flash{position:absolute;inset:0;opacity:0}
-.scene{position:relative;width:600px;height:720px}
-.rays{position:absolute;left:-200px;top:-262px;width:1000px;height:1000px;border-radius:50%;opacity:0;
-  -webkit-mask:radial-gradient(circle,#000 0,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 0,#000 18%,transparent 62%)}
-.halo{position:absolute;left:150px;top:88px;width:300px;height:300px;border-radius:50%;opacity:0;filter:blur(30px)}
-.chest{position:absolute;left:50%;bottom:160px;width:320px;height:170px;transform:translateX(-50%);perspective:900px}
-.inner{position:absolute;left:14px;right:14px;top:-26px;height:40px;border-radius:50%;opacity:0;z-index:1}
-.emote{position:absolute;left:50%;bottom:10px;width:224px;height:224px;object-fit:contain;z-index:2;opacity:0;
-  transform:translate(-50%,0) scale(.35)}
-.body{position:absolute;inset:0;z-index:3}
-.lid{position:absolute;left:0;top:-98px;width:320px;height:100px;z-index:4;transform-origin:50% 100%}
-.seam{position:absolute;left:8px;right:8px;top:-3px;height:6px;border-radius:3px;z-index:5;opacity:0}
-.p{position:absolute;left:300px;top:238px;width:10px;height:10px;border-radius:50%;z-index:6}
-.label{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;opacity:0}
-.label>div{background:rgba(15,15,25,.88);color:#fff;padding:10px 26px;border-radius:16px;text-align:center;
-  font-size:26px;font-weight:700;text-shadow:0 2px 4px #000;border:3px solid var(--c);box-shadow:0 0 24px var(--c)}
-.label .r{color:var(--c);font-size:20px;letter-spacing:3px;text-transform:uppercase}
+#stage{position:absolute;inset:0;pointer-events:none}
+#flash{position:absolute;inset:0;opacity:0;z-index:9}
+.fxl{position:absolute;inset:0}
+.rays{position:absolute;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;opacity:0;z-index:1;
+  -webkit-mask:radial-gradient(circle,#000 0,#000 14%,transparent 60%);mask:radial-gradient(circle,#000 0,#000 14%,transparent 60%)}
+.halo{position:absolute;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;opacity:0;filter:blur(34px);z-index:1}
+.shadow{position:absolute;width:460px;height:70px;margin-left:-230px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);z-index:1}
+.persp{position:absolute;left:50%;top:60%;width:0;height:0;perspective:1400px;z-index:2}
+.world,.grp,.pivot{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.f{position:absolute;box-sizing:border-box;backface-visibility:visible}
+.f::after{content:"";position:absolute;inset:0;pointer-events:none}
+.wood{background-color:#6e4524;background-image:var(--bands),var(--rims),var(--planks),var(--woodtex);background-size:100% 100%,100% 100%,100% 100%,400px 400px}
+.woodv{background-color:#6e4524;background-image:var(--bandsv),var(--planksv),var(--woodtexv);background-size:100% 100%,100% 100%,400px 400px}
+.plain{background-color:#6e4524;background-image:var(--rimsonly),var(--woodtex);background-size:100% 100%,400px 400px}
+.lit::after{background:linear-gradient(180deg,rgba(255,240,210,.10),rgba(0,0,0,.30))}
+.side{filter:brightness(.62)}
+.top{filter:brightness(1.12)}
+.inside::after{background:rgba(8,4,2,.7)}
+.glowin{position:absolute;inset:0;opacity:0;z-index:2;mix-blend-mode:screen}
+.crack{position:absolute;height:6px;opacity:0;border-radius:3px}
+.rivet{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#b8bbc0,#5a5c61 45%,#1c1d1f 75%);box-shadow:0 1px 2px rgba(0,0,0,.7)}
+.lock{position:absolute;left:50%;width:60px;height:74px;margin-left:-30px;top:6px;border-radius:8px 8px 12px 12px;
+  background:linear-gradient(135deg,#d9b46a,#9a7334 45%,#6d4f1f 60%,#b8914a);box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),0 3px 6px rgba(0,0,0,.6)}
+.lock::before{content:"";position:absolute;left:50%;top:22px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#140b04;box-shadow:0 1px 0 rgba(255,255,255,.25)}
+.lock::after{content:"";position:absolute;left:50%;top:30px;width:6px;height:20px;margin-left:-3px;background:#140b04;border-radius:0 0 2px 2px}
+.hasp{position:absolute;left:50%;bottom:-4px;width:44px;height:40px;margin-left:-22px;border-radius:6px 6px 14px 14px;
+  background:linear-gradient(135deg,#d0aa60,#8e692d 50%,#b8914a);box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),0 3px 5px rgba(0,0,0,.5)}
+.emerge{position:absolute;left:0;right:0;top:0;overflow:hidden;z-index:3}
+.emote{position:absolute;left:50%;bottom:-60px;width:344px;height:344px;margin-left:-172px;opacity:0}
+.gbox{padding:60px}
+.gbox img{display:block;width:224px;height:224px;object-fit:contain}
+.p{position:absolute;width:10px;height:10px;border-radius:50%;z-index:4}
+.label{position:absolute;left:0;right:0;display:flex;justify-content:center;opacity:0;z-index:5}
+.label>div{background:rgba(12,10,18,.9);color:#fff;padding:10px 28px;border-radius:14px;text-align:center;
+  font-size:26px;font-weight:700;text-shadow:0 2px 4px #000;border:2px solid var(--c);box-shadow:0 0 26px var(--c)}
+.label .r{color:var(--c);font-size:19px;letter-spacing:4px;text-transform:uppercase}
+.label .u{font-size:18px;font-weight:600;opacity:.85}
 .label .neu{color:#facc15}
-svg{display:block}
 </style></head>
 <body><div id="flash"></div><div id="stage"></div>
-
-<template id="tpl">
-  <div class="scene">
-    <div class="rays"></div>
-    <div class="halo"></div>
-    <div class="chest">
-      <div class="inner"></div>
-      <img class="emote" alt="">
-      <svg class="body" viewBox="0 0 320 170" width="320" height="170">
-        <defs>
-          <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5529"/><stop offset="1" stop-color="#5c3517"/></linearGradient>
-          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#e0a93a"/><stop offset="1" stop-color="#a8741f"/></linearGradient>
-        </defs>
-        <rect width="320" height="170" rx="10" fill="url(#wood)"/>
-        <path d="M0 57H320M0 114H320" stroke="#4a2a12" stroke-width="3" opacity=".7"/>
-        <rect x="38" width="28" height="170" fill="url(#gold)"/><rect x="254" width="28" height="170" fill="url(#gold)"/>
-        <rect width="320" height="14" fill="url(#gold)"/><rect y="156" width="320" height="14" rx="4" fill="url(#gold)"/>
-        <g fill="#7a5216"><circle cx="52" cy="40" r="4"/><circle cx="52" cy="130" r="4"/><circle cx="268" cy="40" r="4"/><circle cx="268" cy="130" r="4"/></g>
-        <rect x="133" y="4" width="54" height="60" rx="9" fill="url(#gold)" stroke="#8a5d1a" stroke-width="3"/>
-        <circle cx="160" cy="28" r="8" fill="#2b1708"/><path d="M156 30h8l3 20h-14z" fill="#2b1708"/>
-      </svg>
-      <svg class="lid" viewBox="0 0 320 100" width="320" height="100">
-        <defs>
-          <clipPath id="lidclip"><path d="M0 100V52Q0 2 160 2T320 52V100Z"/></clipPath>
-          <linearGradient id="wood2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a0662f"/><stop offset="1" stop-color="#6e4019"/></linearGradient>
-        </defs>
-        <g clip-path="url(#lidclip)">
-          <rect width="320" height="100" fill="url(#wood2)"/>
-          <path d="M0 50Q160 10 320 50" stroke="#4a2a12" stroke-width="3" fill="none" opacity=".6"/>
-          <rect x="38" width="28" height="100" fill="url(#gold)"/><rect x="254" width="28" height="100" fill="url(#gold)"/>
-          <rect y="86" width="320" height="14" fill="url(#gold)"/>
-        </g>
-        <path d="M0 100V52Q0 2 160 2T320 52V100" fill="none" stroke="#e0a93a" stroke-width="5"/>
-        <rect x="133" y="70" width="54" height="30" rx="7" fill="url(#gold)" stroke="#8a5d1a" stroke-width="3"/>
-      </svg>
-      <div class="seam"></div>
-    </div>
-    <div class="label"><div></div></div>
-  </div>
-</template>
-
 <script>
 {
+// ===================== Einstellungen =====================
 const WS_URL = "ws://127.0.0.1:8080/";
 const RAINBOW = ["#ff2e63", "#f59e0b", "#facc15", "#22c55e", "#3b82f6", "#a855f7"];
-// Wie stark jede Seltenheit leuchtet: Farbe, Lichtstrahlen, Funken, Spannungsaufbau (ms), Blitz
+// rumble = Rütteln, creak = langsames Anheben, hold = Zittern am Spalt (ms); peek = wie weit der Deckel vorher aufgeht (Grad)
 const FX = {
-  common:    { color:"#cbd5e1", rays:false, sparks:10, build:1200, flash:0,   shake:4  },
-  rare:      { color:"#3b82f6", rays:true,  sparks:18, build:1500, flash:0,   shake:5  },
-  epic:      { color:"#a855f7", rays:true,  sparks:28, build:1800, flash:.25, shake:7  },
-  legendary: { color:"#f59e0b", rays:true,  sparks:44, build:2200, flash:.4,  shake:9  },
-  mythic:    { color:"#ff2e63", rays:true,  sparks:70, build:2800, flash:.55, shake:12, rainbow:true }
+  common:    { color:"#d6dbe3", rays:false, sparks:10, rumble:500,  creak:600,  hold:250,  peek:7,  flash:0,   shake:2 },
+  rare:      { color:"#3b82f6", rays:true,  sparks:18, rumble:650,  creak:800,  hold:400,  peek:9,  flash:0,   shake:3 },
+  epic:      { color:"#a855f7", rays:true,  sparks:28, rumble:800,  creak:1000, hold:600,  peek:11, flash:.22, shake:4 },
+  legendary: { color:"#f5a524", rays:true,  sparks:44, rumble:1000, creak:1200, hold:850,  peek:13, flash:.38, shake:5 },
+  mythic:    { color:"#ff2e63", rays:true,  sparks:72, rumble:1300, creak:1500, hold:1200, peek:16, flash:.55, shake:7, rainbow:true }
 };
+// Truhe: Breite, Höhe, Tiefe, Deckelhöhe (px) und Blickwinkel
+const W = 340, H = 165, D = 210, LH = 72, VIEW = "rotateX(-17deg) rotateY(-24deg)";
+
+// ===================== Texturen =====================
+const svgUrl = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const grain = (fx, fy) => svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${fx} ${fy}' numOctaves='4' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.08 0 0 0 0 0.03 1.7 0 0 0 -0.5'/></filter><rect width='400' height='400' fill='#6e4524'/><rect width='400' height='400' filter='url(#g)'/></svg>`);
+const iron = (a, b) => `transparent ${a}%, #18191b ${a}%, #5f6166 ${a + 1.2}%, #3c3d41 ${a + 3.5}%, #232427 ${b - .6}%, #111 ${b}%, transparent ${b}%`;
+const root = document.documentElement.style;
+root.setProperty("--woodtex", grain(0.006, 0.32));
+root.setProperty("--woodtexv", grain(0.32, 0.006));
+root.setProperty("--bands", `linear-gradient(90deg, ${iron(12, 19)}, ${iron(81, 88)})`);
+root.setProperty("--bandsv", `linear-gradient(90deg, ${iron(12, 19)}, ${iron(81, 88)})`);
+root.setProperty("--rims", "linear-gradient(180deg,#1b1c1e 0,#5c5e63 5px,#34353a 11px,#111 14px,transparent 14px,transparent calc(100% - 14px),#111 calc(100% - 14px),#4d4f54 calc(100% - 8px),#1b1c1e 100%)");
+root.setProperty("--rimsonly", "linear-gradient(180deg,#1b1c1e 0,#5c5e63 5px,#34353a 11px,#111 14px,transparent 14px,transparent calc(100% - 14px),#111 calc(100% - 14px),#4d4f54 calc(100% - 8px),#1b1c1e 100%)");
+root.setProperty("--planks", "repeating-linear-gradient(180deg,transparent 0 50px,rgba(0,0,0,.6) 50px 52px,rgba(255,220,170,.08) 52px 53px)");
+root.setProperty("--planksv", "repeating-linear-gradient(90deg,transparent 0 56px,rgba(0,0,0,.6) 56px 58px,rgba(255,220,170,.08) 58px 59px)");
+
+// ===================== Truhe bauen =====================
+function face(parent, cls, w, h, transform, extra) {
+  const el = document.createElement("div");
+  el.className = "f " + cls;
+  el.style.cssText = `width:${w}px;height:${h}px;left:${-w / 2}px;top:${-h / 2}px;transform:${transform}`;
+  if (extra) extra(el);
+  parent.appendChild(el);
+  return el;
+}
+const rivets = (el, pts) => pts.forEach(([x, y]) => { const r = document.createElement("div"); r.className = "rivet"; r.style.left = x + "%"; r.style.top = y + "%"; el.appendChild(r); });
+const glowLayer = el => { const g = document.createElement("div"); g.className = "glowin"; el.appendChild(g); };
+
+function buildChest(world) {
+  const body = document.createElement("div"); body.className = "grp"; world.appendChild(body);
+  // Innenseiten (dunkel, leuchten beim Öffnen)
+  face(body, "plain inside", W - 4, H - 4, `translateZ(${-D / 2 + 3}px)`, glowLayer);
+  face(body, "plain inside", D - 4, H - 4, `translateX(${-W / 2 + 3}px) rotateY(90deg)`, glowLayer);
+  face(body, "plain inside", D - 4, H - 4, `translateX(${W / 2 - 3}px) rotateY(-90deg)`, glowLayer);
+  face(body, "woodv inside", W - 4, D - 4, `translateY(${H / 2 - 3}px) rotateX(90deg)`, glowLayer);
+  // Außenseiten
+  face(body, "wood lit side", W, H, `rotateY(180deg) translateZ(${D / 2}px)`);
+  face(body, "plain lit side", D, H, `rotateY(-90deg) translateZ(${W / 2}px)`, el => rivets(el, [[6, 12], [94, 12], [6, 88], [94, 88]]));
+  face(body, "plain lit side", D, H, `rotateY(90deg) translateZ(${W / 2}px)`, el => rivets(el, [[6, 12], [94, 12], [6, 88], [94, 88]]));
+  face(body, "plain", W, D, `rotateX(-90deg) translateZ(${H / 2}px)`);
+  const front = face(body, "wood lit", W, H, `translateZ(${D / 2}px)`, el => {
+    rivets(el, [[15.5, 20], [15.5, 50], [15.5, 80], [84.5, 20], [84.5, 50], [84.5, 80]]);
+    const l = document.createElement("div"); l.className = "lock"; el.appendChild(l);
+  });
+  // Lichtspalt zwischen Deckel und Truhe
+  const cracks = [
+    face(body, "crack", W - 6, 6, `translate3d(0,${-H / 2 + 2}px,${D / 2 + 1}px)`),
+    face(body, "crack", D - 6, 6, `translate3d(${W / 2 + 1}px,${-H / 2 + 2}px,0) rotateY(90deg)`),
+    face(body, "crack", D - 6, 6, `translate3d(${-W / 2 - 1}px,${-H / 2 + 2}px,0) rotateY(-90deg)`)
+  ];
+  // Deckel: dreht sich um die hintere obere Kante
+  const pivot = document.createElement("div"); pivot.className = "pivot"; world.appendChild(pivot);
+  const lid = (a) => `translate3d(0,${-H / 2}px,${-D / 2}px) rotateX(${a}deg)`;
+  pivot.style.transform = lid(0);
+  face(pivot, "woodv lit top", W, D, `translate3d(0,${-LH}px,${D / 2}px) rotateX(90deg)`, el => rivets(el, [[15.5, 8], [15.5, 92], [84.5, 8], [84.5, 92]]));
+  face(pivot, "wood lit", W, LH, `translate3d(0,${-LH / 2}px,${D}px)`, el => {
+    rivets(el, [[15.5, 40], [84.5, 40]]);
+    const h = document.createElement("div"); h.className = "hasp"; el.appendChild(h);
+  });
+  face(pivot, "plain lit side", W, LH, `translate3d(0,${-LH / 2}px,0) rotateY(180deg)`);
+  face(pivot, "plain lit side", D, LH, `translate3d(${W / 2}px,${-LH / 2}px,${D / 2}px) rotateY(90deg)`);
+  face(pivot, "plain lit side", D, LH, `translate3d(${-W / 2}px,${-LH / 2}px,${D / 2}px) rotateY(-90deg)`);
+  face(pivot, "woodv inside", W - 2, D - 2, `translate3d(0,-1px,${D / 2}px) rotateX(90deg)`, glowLayer);
+  const all = [...world.querySelectorAll(".glowin")];
+  return { front, cracks, pivot, lid, glows: all.slice(0, -1), lidGlow: all[all.length - 1] };
+}
+
+// ===================== Ablauf =====================
 const stage = document.getElementById("stage"), flash = document.getElementById("flash");
 const queue = []; let busy = false;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const glow = (c, s = 1) => `drop-shadow(0 0 ${8*s}px ${c}) drop-shadow(0 0 ${22*s}px ${c}) drop-shadow(0 0 ${40*s}px ${c})`;
+const glow = (c, s = 1) => `drop-shadow(0 0 ${5 * s}px ${c}) drop-shadow(0 0 ${14 * s}px ${c})`;
 
 function connect() {
   const ws = new WebSocket(WS_URL);
@@ -93,7 +141,6 @@ function connect() {
   };
   ws.onclose = () => setTimeout(connect, 3000);
 }
-
 async function next() {
   if (busy || !queue.length) return;
   busy = true;
@@ -101,133 +148,151 @@ async function next() {
   busy = false; next();
 }
 
-function sparks(scene, fx) {
+function sparks(layer, fx, x, y) {
   for (let i = 0; i < fx.sparks; i++) {
-    const p = document.createElement("div");
-    p.className = "p";
-    const c = fx.rainbow ? RAINBOW[i % RAINBOW.length] : fx.color;
-    const size = 5 + Math.random() * 9;
-    p.style.cssText += `width:${size}px;height:${size}px;background:${c};box-shadow:0 0 12px ${c}`;
-    scene.appendChild(p);
-    const a = Math.random() * Math.PI * 2, d = 140 + Math.random() * 320;
+    const p = document.createElement("div"); p.className = "p";
+    const c = fx.rainbow ? RAINBOW[i % RAINBOW.length] : fx.color, size = 4 + Math.random() * 8;
+    p.style.cssText += `left:${x}px;top:${y}px;width:${size}px;height:${size}px;background:${c};box-shadow:0 0 12px ${c}`;
+    layer.appendChild(p);
+    const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.5, d = 160 + Math.random() * 360;
     p.animate([
       { transform:"translate(-50%,-50%) scale(1)", opacity:1 },
-      { transform:`translate(calc(-50% + ${Math.cos(a)*d}px), calc(-50% + ${Math.sin(a)*d + 80}px)) scale(.2)`, opacity:0 }
-    ], { duration:1100 + Math.random()*900, easing:"cubic-bezier(.15,.7,.3,1)", fill:"forwards" });
+      { transform:`translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d + 120}px)) scale(.15)`, opacity:0 }
+    ], { duration:1200 + Math.random() * 900, easing:"cubic-bezier(.15,.7,.3,1)", fill:"forwards" });
   }
 }
 
 async function play(d) {
-  const fx = FX[d.rarity] || FX.common;
-  const c = fx.color;
-  stage.appendChild(document.getElementById("tpl").content.cloneNode(true));
-  const scene = stage.lastElementChild;
-  const $ = s => scene.querySelector(s);
-  const chest = $(".chest"), lid = $(".lid"), seam = $(".seam"), inner = $(".inner"),
-        emote = $(".emote"), rays = $(".rays"), halo = $(".halo"), label = $(".label");
-  scene.style.setProperty("--c", c);
-  emote.src = encodeURI(d.file);
+  const fx = FX[d.rarity] || FX.common, c = fx.color;
+  const layer = document.createElement("div"); layer.className = "fxl"; layer.style.setProperty("--c", c);
+  layer.innerHTML = `<div class="rays"></div><div class="halo"></div><div class="shadow"></div>
+    <div class="persp"><div class="world"></div></div>
+    <div class="emerge"><div class="emote"><div class="gbox"><img alt=""></div></div></div><div class="label"><div></div></div>`;
+  stage.appendChild(layer);
+  const $ = s => layer.querySelector(s);
+  const persp = $(".persp"), world = $(".world"), rays = $(".rays"), halo = $(".halo"),
+        shadow = $(".shadow"), emerge = $(".emerge"), emote = $(".emote"), gbox = $(".gbox"), label = $(".label");
+  world.style.transform = VIEW;
+  const chest = buildChest(world);
+  const { pivot, lid } = chest;
+  $(".gbox img").src = encodeURI(d.file);
 
-  // Farben je Seltenheit
-  seam.style.background = c; seam.style.boxShadow = `0 0 18px 6px ${c}`;
-  inner.style.background = `radial-gradient(ellipse at center, #fff 0, ${c} 35%, transparent 75%)`;
+  // Farben
+  chest.cracks.forEach(el => { el.style.background = "#fff"; el.style.boxShadow = `0 0 10px 3px ${c}, 0 0 30px 10px ${c}`; });
+  chest.glows.forEach(el => el.style.background = `radial-gradient(ellipse at 50% 60%, ${c}, transparent 75%)`);
+  chest.lidGlow.style.background = `radial-gradient(ellipse at 50% 100%, ${c}, transparent 70%)`;
   halo.style.background = fx.rainbow ? `conic-gradient(${RAINBOW.join(",")},${RAINBOW[0]})` : c;
   rays.style.background = fx.rainbow
-    ? `repeating-conic-gradient(${RAINBOW.map((col, i) => `${col} ${i*20}deg ${i*20+8}deg, transparent ${i*20+8}deg ${i*20+20}deg`).join(",")})`
-    : `repeating-conic-gradient(${c} 0deg 7deg, transparent 7deg 20deg)`;
+    ? `repeating-conic-gradient(${RAINBOW.map((col, i) => `${col} ${i * 20}deg ${i * 20 + 7}deg, transparent ${i * 20 + 7}deg ${i * 20 + 20}deg`).join(",")})`
+    : `repeating-conic-gradient(${c} 0deg 6deg, transparent 6deg 20deg)`;
 
-  // 1. Truhe fällt herein
-  await chest.animate([
-    { transform:"translate(-50%,-500px)", opacity:0 },
-    { transform:"translate(-50%,0)", opacity:1, offset:.7 },
-    { transform:"translate(-50%,-30px)", offset:.85 },
-    { transform:"translate(-50%,0)" }
-  ], { duration:650, easing:"ease-in" }).finished;
+  // Positionen aus der gezeichneten Truhe messen
+  const fr = chest.front.getBoundingClientRect();
+  const cx = fr.left + fr.width / 2, crackY = fr.top + 4;
+  emerge.style.height = crackY + "px";
+  const ey = crackY - 40 - 112;                       // Mitte des Emotes am Ende
+  [rays, halo].forEach(el => { el.style.left = cx + "px"; el.style.top = ey + "px"; });
+  shadow.style.left = cx + "px"; shadow.style.top = (fr.bottom - 20) + "px";
+  label.style.top = (fr.bottom + 45) + "px";
 
-  // 2. Spannung: Truhe wackelt, Licht dringt aus dem Spalt
+  // 1. Truhe erscheint
+  shadow.animate([{ opacity:0, transform:"scale(.6)" }, { opacity:1, transform:"scale(1)" }], { duration:700, fill:"forwards" });
+  await persp.animate([
+    { transform:"translateY(-60px)", opacity:0 },
+    { transform:"translateY(6px)", opacity:1, offset:.75 },
+    { transform:"translateY(0)", opacity:1 }
+  ], { duration:700, easing:"cubic-bezier(.3,.7,.4,1)", fill:"forwards" }).finished;
+
+  // 2. Rütteln: Deckel klappert, erstes Licht
   const s = fx.shake;
-  const shake = chest.animate([
-    { transform:"translate(-50%,0) rotate(0)" },
-    { transform:`translate(calc(-50% - ${s}px),0) rotate(-${s/3}deg)` },
-    { transform:`translate(calc(-50% + ${s}px),0) rotate(${s/3}deg)` },
-    { transform:"translate(-50%,0) rotate(0)" }
-  ], { duration:180, iterations:Infinity });
-  seam.animate([{ opacity:0 }, { opacity:.4, offset:.5 }, { opacity:1 }], { duration:fx.build, fill:"forwards" });
-  lid.animate([{ transform:"translateY(0)" }, { transform:"translateY(-3px)" }, { transform:"translateY(0)" }],
-    { duration:260, iterations:Math.ceil(fx.build / 260) });
-  await wait(fx.build);
-  shake.cancel();
+  const rumble = world.animate([
+    { transform:`translateX(0) ${VIEW}` }, { transform:`translateX(${-s}px) ${VIEW}` },
+    { transform:`translateX(${s}px) ${VIEW}` }, { transform:`translateX(0) ${VIEW}` }
+  ], { duration:140, iterations:Infinity });
+  pivot.animate([{ transform:lid(0) }, { transform:lid(2.5) }, { transform:lid(0) }, { transform:lid(1.5) }, { transform:lid(0) }],
+    { duration:330, iterations:Math.ceil(fx.rumble / 330) });
+  chest.cracks.forEach(el => el.animate([{ opacity:0 }, { opacity:.35 }, { opacity:.1 }, { opacity:.5 }], { duration:fx.rumble, fill:"forwards" }));
+  await wait(fx.rumble);
+  rumble.cancel();
 
-  // 3. Deckel springt auf, Licht bricht heraus
-  lid.animate([
-    { transform:"rotateX(0deg)" },
-    { transform:"rotateX(70deg) translateY(-10px)", offset:.7 },
-    { transform:"rotateX(62deg) translateY(-6px)" }
-  ], { duration:420, easing:"cubic-bezier(.2,.9,.3,1.3)", fill:"forwards" });
-  seam.animate([{ opacity:1 }, { opacity:0 }], { duration:300, fill:"forwards" });
-  inner.animate([{ opacity:0 }, { opacity:1 }], { duration:250, fill:"forwards" });
+  // 3. Deckel hebt sich langsam einen Spalt, Licht quillt heraus
+  pivot.animate([{ transform:lid(0) }, { transform:lid(fx.peek) }], { duration:fx.creak, easing:"cubic-bezier(.4,0,.3,1)", fill:"forwards" });
+  chest.cracks.forEach(el => el.animate([{ opacity:.5 }, { opacity:1 }], { duration:fx.creak, fill:"forwards" }));
+  chest.glows.forEach(el => el.animate([{ opacity:0 }, { opacity:.7 }], { duration:fx.creak, fill:"forwards" }));
+  chest.lidGlow.animate([{ opacity:0 }, { opacity:.8 }], { duration:fx.creak, fill:"forwards" });
+  await wait(fx.creak);
+
+  // 4. Zittern am Spalt – der Moment vor dem Aufspringen
+  const tremble = pivot.animate([{ transform:lid(fx.peek) }, { transform:lid(fx.peek + 1.5) }, { transform:lid(fx.peek - .5) }, { transform:lid(fx.peek) }],
+    { duration:90, iterations:Infinity });
+  const tremW = world.animate([
+    { transform:`translateX(0) ${VIEW}` }, { transform:`translateX(${-s * .6}px) ${VIEW}` }, { transform:`translateX(${s * .6}px) ${VIEW}` }
+  ], { duration:80, iterations:Infinity });
+  await wait(fx.hold);
+  tremble.cancel(); tremW.cancel();
+
+  // 5. Aufspringen mit Nachfedern
+  pivot.animate([
+    { transform:lid(fx.peek) }, { transform:lid(118), offset:.45 }, { transform:lid(98), offset:.7 },
+    { transform:lid(108), offset:.85 }, { transform:lid(104) }
+  ], { duration:750, easing:"cubic-bezier(.2,.9,.3,1)", fill:"forwards" });
+  world.animate([{ transform:`translateY(0) ${VIEW}` }, { transform:`translateY(8px) ${VIEW}` }, { transform:`translateY(0) ${VIEW}` }], { duration:260 });
+  chest.cracks.forEach(el => el.animate([{ opacity:1 }, { opacity:0 }], { duration:250, fill:"forwards" }));
+  chest.glows.forEach(el => el.animate([{ opacity:.7 }, { opacity:1 }], { duration:200, fill:"forwards" }));
+  chest.lidGlow.animate([{ opacity:.8 }, { opacity:.12 }], { duration:500, fill:"forwards" });
   if (fx.flash) {
     flash.style.background = fx.rainbow ? `radial-gradient(circle, #fff, ${RAINBOW[0]} 40%, ${RAINBOW[4]})` : c;
-    flash.animate([{ opacity:0 }, { opacity:fx.flash }, { opacity:0 }], { duration:600 });
+    flash.animate([{ opacity:0 }, { opacity:fx.flash }, { opacity:0 }], { duration:650 });
   }
-  halo.animate([{ opacity:0, transform:"scale(.4)" }, { opacity:.75, transform:"scale(1)" }], { duration:700, fill:"forwards" });
+  halo.animate([{ opacity:0, transform:"scale(.3)" }, { opacity:fx.rays ? .7 : .45, transform:"scale(1)" }], { duration:800, fill:"forwards" });
   let raysAnim = null;
   if (fx.rays) {
-    rays.animate([{ opacity:0 }, { opacity:fx.rainbow ? .85 : .6 }], { duration:600, fill:"forwards" });
-    raysAnim = rays.animate([{ transform:"rotate(0)" }, { transform:"rotate(360deg)" }], { duration:fx.rainbow ? 6000 : 12000, iterations:Infinity });
+    rays.animate([{ opacity:0 }, { opacity:fx.rainbow ? .8 : .55 }], { duration:700, fill:"forwards" });
+    raysAnim = rays.animate([{ transform:"rotate(0)" }, { transform:"rotate(360deg)" }], { duration:fx.rainbow ? 7000 : 14000, iterations:Infinity });
   }
-  if (fx.rainbow) halo.animate([{ transform:"rotate(0)" }, { transform:"rotate(360deg)" }], { duration:3000, iterations:Infinity, composite:"add" });
+  await wait(180);
 
-  // 4. Emote steigt aus der Truhe
-  emote.style.filter = glow(c);
+  // 6. Emote steigt aus der Truhe
+  gbox.style.filter = glow(c);
   const rise = emote.animate([
-    { transform:"translate(-50%,0) scale(.35)", opacity:0 },
-    { transform:"translate(-50%,-40px) scale(.5)", opacity:1, offset:.15 },
-    { transform:"translate(-50%,-230px) scale(1.12)", offset:.8 },
-    { transform:"translate(-50%,-200px) scale(1)", opacity:1 }
-  ], { duration:1100, easing:"cubic-bezier(.2,.8,.3,1)", fill:"forwards" });
-  setTimeout(() => sparks(scene, fx), 450);
+    { transform:"translateY(105%) scale(.75)", opacity:1 },
+    { transform:"translateY(-55px) scale(1.08)", opacity:1, offset:.75 },
+    { transform:"translateY(-40px) scale(1)", opacity:1 }
+  ], { duration:1150, easing:"cubic-bezier(.25,.8,.3,1)", fill:"forwards" });
+  setTimeout(() => sparks(layer, fx, cx, crackY), 250);
   await rise.finished;
 
-  // Schweben + pulsierender Glow (Mythic: Regenbogen)
   emote.animate([
-    { transform:"translate(-50%,-200px) scale(1)" },
-    { transform:"translate(-50%,-214px) scale(1.03)" },
-    { transform:"translate(-50%,-200px) scale(1)" }
-  ], { duration:1800, iterations:Infinity, easing:"ease-in-out" });
-  if (fx.rainbow) {
-    emote.animate(RAINBOW.concat(RAINBOW[0]).map(col => ({ filter:glow(col, 1.2) })), { duration:2400, iterations:Infinity });
-  } else {
-    emote.animate([{ filter:glow(c, .8) }, { filter:glow(c, 1.3) }, { filter:glow(c, .8) }], { duration:1400, iterations:Infinity });
-  }
+    { transform:"translateY(-40px) scale(1)" }, { transform:"translateY(-54px) scale(1.03)" }, { transform:"translateY(-40px) scale(1)" }
+  ], { duration:1900, iterations:Infinity, easing:"ease-in-out" });
+  if (fx.rainbow) gbox.animate(RAINBOW.concat(RAINBOW[0]).map(col => ({ filter:glow(col, 1.2) })), { duration:2400, iterations:Infinity });
+  else gbox.animate([{ filter:glow(c, .8) }, { filter:glow(c, 1.3) }, { filter:glow(c, .8) }], { duration:1500, iterations:Infinity });
 
-  // 5. Text
+  // 7. Schild mit Name
   const tag = d.amount == 1 ? '<span class="neu">NEU!</span>' : `x${esc(d.amount)}`;
-  label.firstElementChild.innerHTML = `<div class="r">${esc(d.label)}</div>${esc(d.name)} · ${tag}<div style="font-size:18px;font-weight:600;opacity:.85">${esc(d.user)}</div>`;
+  label.firstElementChild.innerHTML = `<div class="r">${esc(d.label)}</div>${esc(d.name)} · ${tag}<div class="u">${esc(d.user)}</div>`;
   if (fx.rainbow) label.firstElementChild.animate(RAINBOW.concat(RAINBOW[0]).map(col => ({ borderColor:col, boxShadow:`0 0 28px ${col}` })), { duration:2400, iterations:Infinity });
-  await label.animate([{ opacity:0, transform:"translateY(20px)" }, { opacity:1, transform:"translateY(0)" }], { duration:400, fill:"forwards" }).finished;
+  await label.animate([{ opacity:0, transform:"translateY(16px)" }, { opacity:1, transform:"translateY(0)" }], { duration:400, fill:"forwards" }).finished;
 
-  // 6. Halten, dann ausblenden
+  // 8. Halten, dann ausblenden
   await wait(fx.rainbow ? 5500 : 4500);
-  await scene.animate([{ opacity:1 }, { opacity:0 }], { duration:600, fill:"forwards" }).finished;
+  await layer.animate([{ opacity:1 }, { opacity:0 }], { duration:700, fill:"forwards" }).finished;
   if (raysAnim) raysAnim.cancel();
-  scene.remove();
+  layer.remove();
 }
 
-// Testmodus: overlay.html?test im Browser öffnen → alle Seltenheiten nacheinander
+// Testmodus: overlay.html?test im Browser → alle Seltenheiten nacheinander
 async function testMode() {
   let list = [];
   try { list = await (await fetch("emotes.json")).json(); } catch (e) {}
-  const order = ["common", "rare", "epic", "legendary", "mythic"];
   const labels = { common:"Gewöhnlich", rare:"Selten", epic:"Episch", legendary:"Legendär", mythic:"Mythisch" };
-  for (const r of order) {
+  for (const r of Object.keys(labels)) {
     const pool = list.filter(e => e.rarity === r);
     const e = pool.length ? pool[Math.floor(Math.random() * pool.length)] : { name:"Test", file:"" };
     queue.push({ lootbox:true, user:"Testzuschauer", name:e.name, rarity:r, label:labels[r], file:e.file, amount:r === "rare" ? 3 : 1 });
   }
   next();
 }
-
 if (/[?&]test/.test(location.search)) testMode(); else connect();
 }
 </script></body></html>
