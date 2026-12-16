@@ -21,10 +21,11 @@
         "HanniGreeting": 1,
         "HanniDead": 1,
         "HanniBoop": 1,
-        "HanniShy": 1
+        "HanniShy": 1,
+        "HanniPat": 1
       },
       "name": "LanceBloxx"
     }
   },
-  "updated": "2026-12-16T03:27:28.1406129Z"
+  "updated": "2026-12-16T03:27:37.8048474Z"
 }
