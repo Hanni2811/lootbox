@@ -19,7 +19,7 @@
         "HanniIceCream": 1,
         "HanniTrophy": 1,
         "HanniGreeting": 1,
-        "HanniDead": 1,
+        "HanniDead": 2,
         "HanniBoop": 1,
         "HanniShy": 1,
         "HanniPat": 1,
@@ -28,5 +28,5 @@
       "name": "LanceBloxx"
     }
   },
-  "updated": "2026-12-16T03:27:49.1608211Z"
+  "updated": "2026-12-16T03:27:59.8357445Z"
 }
