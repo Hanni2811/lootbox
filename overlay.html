@@ -8,28 +8,30 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent
 .rays{position:absolute;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;opacity:0;z-index:1;
   -webkit-mask:radial-gradient(circle,#000 0,#000 14%,transparent 60%);mask:radial-gradient(circle,#000 0,#000 14%,transparent 60%)}
 .halo{position:absolute;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;opacity:0;filter:blur(34px);z-index:1}
-.shadow{position:absolute;width:460px;height:70px;margin-left:-230px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);z-index:1}
+.shadow{position:absolute;width:480px;height:80px;margin-left:-240px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%);z-index:1}
+.fog{position:absolute;width:760px;height:170px;margin:-85px 0 0 -380px;z-index:3;pointer-events:none;opacity:0;filter:blur(18px);
+  background:radial-gradient(ellipse 35% 45% at 30% 55%,rgba(150,150,160,.35),transparent 70%),radial-gradient(ellipse 30% 40% at 70% 50%,rgba(140,140,150,.3),transparent 70%),radial-gradient(ellipse 45% 35% at 50% 70%,rgba(120,120,130,.35),transparent 70%)}
 .persp{position:absolute;left:50%;top:60%;width:0;height:0;perspective:1400px;z-index:2}
 .world,.grp,.pivot{position:absolute;left:0;top:0;transform-style:preserve-3d}
 .f{position:absolute;box-sizing:border-box;backface-visibility:visible}
 .f::after{content:"";position:absolute;inset:0;pointer-events:none}
-.wood{background-color:#6e4524;background-image:var(--bands),var(--rims),var(--planks),var(--woodtex);background-size:100% 100%,100% 100%,100% 100%,400px 400px}
-.woodv{background-color:#6e4524;background-image:var(--bandsv),var(--planksv),var(--woodtexv);background-size:100% 100%,100% 100%,400px 400px}
-.plain{background-color:#6e4524;background-image:var(--rimsonly),var(--woodtex);background-size:100% 100%,400px 400px}
-.lit::after{background:linear-gradient(180deg,rgba(255,240,210,.10),rgba(0,0,0,.30))}
-.side{filter:brightness(.62)}
-.top{filter:brightness(1.12)}
-.inside::after{background:rgba(8,4,2,.7)}
+.wood{background-color:#4b3b2d;background-image:var(--rust),var(--bands),var(--rims),var(--grime),var(--scratch),var(--planks),var(--woodtex);background-size:400px 400px,100% 100%,100% 100%,400px 400px,100% 100%,100% 100%,400px 400px}
+.woodv{background-color:#4b3b2d;background-image:var(--bandsv),var(--grime),var(--scratch),var(--planksv),var(--woodtexv);background-size:100% 100%,400px 400px,100% 100%,100% 100%,400px 400px}
+.plain{background-color:#4b3b2d;background-image:var(--rimsonly),var(--grime),var(--planks),var(--woodtex);background-size:100% 100%,400px 400px,100% 100%,400px 400px}
+.lit::after{background:linear-gradient(180deg,rgba(200,190,170,.06),rgba(0,0,0,.42));box-shadow:inset 0 0 26px rgba(0,0,0,.75)}
+.side{filter:brightness(.55) saturate(.8)}
+.top{filter:brightness(1.05)}
+.inside::after{background:rgba(5,3,2,.78)}
 .glowin{position:absolute;inset:0;opacity:0;z-index:2;mix-blend-mode:screen}
 .crack{position:absolute;height:6px;opacity:0;border-radius:3px}
-.rivet{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#b8bbc0,#5a5c61 45%,#1c1d1f 75%);box-shadow:0 1px 2px rgba(0,0,0,.7)}
-.lock{position:absolute;left:50%;width:60px;height:74px;margin-left:-30px;top:6px;border-radius:8px 8px 12px 12px;
-  background:linear-gradient(135deg,#d9b46a,#9a7334 45%,#6d4f1f 60%,#b8914a);box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),0 3px 6px rgba(0,0,0,.6)}
+.rivet{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#9a6a45,#5e3520 45%,#1a0e08 78%);box-shadow:0 1px 2px rgba(0,0,0,.8)}
+.lock{position:absolute;left:50%;width:58px;height:72px;margin-left:-29px;top:6px;border-radius:5px 5px 10px 10px;
+  background:var(--rust),linear-gradient(135deg,#5c4a3e,#2f2520 45%,#1a1411 62%,#4a3a30);background-size:200px 200px,100% 100%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.55),inset 0 0 10px rgba(0,0,0,.8),0 3px 6px rgba(0,0,0,.7)}
 .lock::before{content:"";position:absolute;left:50%;top:22px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#140b04;box-shadow:0 1px 0 rgba(255,255,255,.25)}
 .lock::after{content:"";position:absolute;left:50%;top:30px;width:6px;height:20px;margin-left:-3px;background:#140b04;border-radius:0 0 2px 2px}
-.hasp{position:absolute;left:50%;bottom:-4px;width:44px;height:40px;margin-left:-22px;border-radius:6px 6px 14px 14px;
-  background:linear-gradient(135deg,#d0aa60,#8e692d 50%,#b8914a);box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),0 3px 5px rgba(0,0,0,.5)}
+.hasp{position:absolute;left:50%;bottom:-4px;width:40px;height:42px;margin-left:-20px;border-radius:4px 4px 12px 12px;
+  background:var(--rust),linear-gradient(135deg,#584638,#2a211c 50%,#463629);background-size:200px 200px,100% 100%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.55),0 3px 5px rgba(0,0,0,.6)}
 .emerge{position:absolute;left:0;right:0;top:0;overflow:hidden;z-index:3}
 .emote{position:absolute;left:50%;bottom:-60px;width:344px;height:344px;margin-left:-172px;opacity:0}
 .gbox{padding:60px}
@@ -59,19 +61,26 @@ const FX = {
 // Truhe: Breite, Höhe, Tiefe, Deckelhöhe (px) und Blickwinkel
 const W = 340, H = 165, D = 210, LH = 72, VIEW = "rotateX(-17deg) rotateY(-24deg)";
 
-// ===================== Texturen =====================
+// ===================== Texturen (verwittert, rostig) =====================
 const svgUrl = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
-const grain = (fx, fy) => svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${fx} ${fy}' numOctaves='4' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.08 0 0 0 0 0.03 1.7 0 0 0 -0.5'/></filter><rect width='400' height='400' fill='#6e4524'/><rect width='400' height='400' filter='url(#g)'/></svg>`);
-const iron = (a, b) => `transparent ${a}%, #18191b ${a}%, #5f6166 ${a + 1.2}%, #3c3d41 ${a + 3.5}%, #232427 ${b - .6}%, #111 ${b}%, transparent ${b}%`;
+const noise = (fx, fy, oct, seed, matrix, base) => svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${fx} ${fy}' numOctaves='${oct}' seed='${seed}' stitchTiles='stitch'/><feColorMatrix values='${matrix}'/></filter>${base ? `<rect width='400' height='400' fill='${base}'/>` : ""}<rect width='400' height='400' filter='url(#g)'/></svg>`);
+const GRAIN = "0 0 0 0 0.09 0 0 0 0 0.07 0 0 0 0 0.05 1.8 0 0 0 -0.55";        // dunkle Maserung
+const GRIME = "0 0 0 0 0.04 0 0 0 0 0.03 0 0 0 0 0.02 0 0 0 -2.2 1.35";        // Schmutzflecken
+const RUST  = "0 0 0 0 0.55 0 0 0 0 0.24 0 0 0 0 0.08 0 0 0 3.2 -1.9";         // Rostsprenkel
 const root = document.documentElement.style;
-root.setProperty("--woodtex", grain(0.006, 0.32));
-root.setProperty("--woodtexv", grain(0.32, 0.006));
+root.setProperty("--woodtex",  noise(0.005, 0.30, 4, 11, GRAIN, "#4b3b2d"));
+root.setProperty("--woodtexv", noise(0.30, 0.005, 4, 11, GRAIN, "#4b3b2d"));
+root.setProperty("--grime", noise(0.018, 0.018, 3, 4, GRIME));
+root.setProperty("--rust", noise(0.55, 0.55, 2, 9, RUST));
+root.setProperty("--scratch", "repeating-linear-gradient(103deg,transparent 0 37px,rgba(200,180,150,.07) 37px 38px,transparent 38px 91px),repeating-linear-gradient(77deg,transparent 0 53px,rgba(0,0,0,.25) 53px 54px,transparent 54px 120px)");
+const iron = (a, b) => `transparent ${a}%, #120c09 ${a}%, #4a3226 ${a + 1}%, #6b3f24 ${a + 2.6}%, #3a271d ${a + 4.2}%, #24170f ${b - .6}%, #0b0705 ${b}%, transparent ${b}%`;
+const rim = "linear-gradient(180deg,#0e0907 0,#4d3426 4px,#6e4126 8px,#2b1c14 12px,#0b0705 14px,transparent 14px,transparent calc(100% - 14px),#0b0705 calc(100% - 14px),#5a3a26 calc(100% - 8px),#2a1b13 calc(100% - 3px),#0e0907 100%)";
 root.setProperty("--bands", `linear-gradient(90deg, ${iron(12, 19)}, ${iron(81, 88)})`);
 root.setProperty("--bandsv", `linear-gradient(90deg, ${iron(12, 19)}, ${iron(81, 88)})`);
-root.setProperty("--rims", "linear-gradient(180deg,#1b1c1e 0,#5c5e63 5px,#34353a 11px,#111 14px,transparent 14px,transparent calc(100% - 14px),#111 calc(100% - 14px),#4d4f54 calc(100% - 8px),#1b1c1e 100%)");
-root.setProperty("--rimsonly", "linear-gradient(180deg,#1b1c1e 0,#5c5e63 5px,#34353a 11px,#111 14px,transparent 14px,transparent calc(100% - 14px),#111 calc(100% - 14px),#4d4f54 calc(100% - 8px),#1b1c1e 100%)");
-root.setProperty("--planks", "repeating-linear-gradient(180deg,transparent 0 50px,rgba(0,0,0,.6) 50px 52px,rgba(255,220,170,.08) 52px 53px)");
-root.setProperty("--planksv", "repeating-linear-gradient(90deg,transparent 0 56px,rgba(0,0,0,.6) 56px 58px,rgba(255,220,170,.08) 58px 59px)");
+root.setProperty("--rims", rim);
+root.setProperty("--rimsonly", rim);
+root.setProperty("--planks", "repeating-linear-gradient(180deg,transparent 0 41px,rgba(0,0,0,.75) 41px 43px,rgba(200,170,130,.05) 43px 44px,transparent 44px 47px,transparent 47px 92px,rgba(0,0,0,.75) 92px 94px)");
+root.setProperty("--planksv", "repeating-linear-gradient(90deg,transparent 0 48px,rgba(0,0,0,.75) 48px 50px,rgba(200,170,130,.05) 50px 51px,transparent 51px 105px,rgba(0,0,0,.75) 105px 107px)");
 
 // ===================== Truhe bauen =====================
 function face(parent, cls, w, h, transform, extra) {
@@ -165,13 +174,13 @@ function sparks(layer, fx, x, y) {
 async function play(d) {
   const fx = FX[d.rarity] || FX.common, c = fx.color;
   const layer = document.createElement("div"); layer.className = "fxl"; layer.style.setProperty("--c", c);
-  layer.innerHTML = `<div class="rays"></div><div class="halo"></div><div class="shadow"></div>
+  layer.innerHTML = `<div class="rays"></div><div class="halo"></div><div class="shadow"></div><div class="fog"></div>
     <div class="persp"><div class="world"></div></div>
     <div class="emerge"><div class="emote"><div class="gbox"><img alt=""></div></div></div><div class="label"><div></div></div>`;
   stage.appendChild(layer);
   const $ = s => layer.querySelector(s);
   const persp = $(".persp"), world = $(".world"), rays = $(".rays"), halo = $(".halo"),
-        shadow = $(".shadow"), emerge = $(".emerge"), emote = $(".emote"), gbox = $(".gbox"), label = $(".label");
+        shadow = $(".shadow"), fog = $(".fog"), emerge = $(".emerge"), emote = $(".emote"), gbox = $(".gbox"), label = $(".label");
   world.style.transform = VIEW;
   const chest = buildChest(world);
   const { pivot, lid } = chest;
@@ -193,9 +202,13 @@ async function play(d) {
   const ey = crackY - 40 - 112;                       // Mitte des Emotes am Ende
   [rays, halo].forEach(el => { el.style.left = cx + "px"; el.style.top = ey + "px"; });
   shadow.style.left = cx + "px"; shadow.style.top = (fr.bottom - 20) + "px";
+  fog.style.left = cx + "px"; fog.style.top = (fr.bottom - 10) + "px";
   label.style.top = (fr.bottom + 45) + "px";
 
-  // 1. Truhe erscheint
+  // 1. Truhe erscheint aus dem Nebel
+  fog.animate([{ opacity:0 }, { opacity:1 }], { duration:900, fill:"forwards" });
+  fog.animate([{ transform:"translateX(-25px) scaleX(1)" }, { transform:"translateX(25px) scaleX(1.08)" }, { transform:"translateX(-25px) scaleX(1)" }],
+    { duration:7000, iterations:Infinity, easing:"ease-in-out", composite:"add" });
   shadow.animate([{ opacity:0, transform:"scale(.6)" }, { opacity:1, transform:"scale(1)" }], { duration:700, fill:"forwards" });
   await persp.animate([
     { transform:"translateY(-60px)", opacity:0 },
@@ -231,7 +244,9 @@ async function play(d) {
   await wait(fx.hold);
   tremble.cancel(); tremW.cancel();
 
-  // 5. Aufspringen mit Nachfedern
+  // 5. Aufspringen mit Nachfedern, Staub wirbelt auf
+  fog.animate([{ transform:"scale(1)", filter:"blur(18px)" }, { transform:"scale(1.35,1.6)", filter:"blur(26px)" }, { transform:"scale(1)", filter:"blur(18px)" }],
+    { duration:1600, easing:"ease-out", composite:"add" });
   pivot.animate([
     { transform:lid(fx.peek) }, { transform:lid(118), offset:.45 }, { transform:lid(98), offset:.7 },
     { transform:lid(108), offset:.85 }, { transform:lid(104) }
