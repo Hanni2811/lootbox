@@ -8,10 +8,11 @@
         "HanniType": 1,
         "HanniExclamation": 1,
         "HanniShy": 1,
-        "HanniTrashBin": 1
+        "HanniTrashBin": 1,
+        "HanniGame": 1
       },
       "name": "Hannis_Wunderstube"
     }
   },
-  "updated": "2026-12-17T00:37:34.5226206Z"
+  "updated": "2026-12-17T00:37:45.8121449Z"
 }
